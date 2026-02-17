@@ -163,7 +163,8 @@ def create_time_series_chart(df: pd.DataFrame, title: str):
 
 
 # Main App
-st.title("Hydroponics Copilot")
+st.title("Hydroponics Intelligence Platform")
+st.markdown("Copilot • Simulation • Analytics")
 
 # Create tabs
 tab1, tab2 = st.tabs(["Simulation", "BI Dashboard"])
@@ -404,7 +405,8 @@ with st.sidebar:
 # Simulation Tab Content
 with tab1:
     # Q&A Section
-    st.markdown("Explore what-if simulations, ask questions and recommendations.")
+    st.subheader("Hydroponics Copilot")
+    st.markdown("Explore what-if simulations, ask questions and get recommendations.")
     
     # Clear conversation history button
     if st.button("Clear Conversation History"):

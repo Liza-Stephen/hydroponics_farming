@@ -45,7 +45,7 @@ The dbt semantic layer runs in Databricks as part of the data processing job.
 
 ### 2. Job Configuration
 
-The dbt task is automatically included in the `data_processing_with_dbt.json` job configuration:
+The dbt task is included in the `data_processing.json` job configuration:
 
 ```json
 {
@@ -80,26 +80,6 @@ When the job runs:
 2. Snowflake processing loads data to Snowflake
 3. **dbt automatically runs** to create semantic layer models
 4. Business-friendly views are available in Snowflake
-
-### 4. Manual Execution (for testing/debugging)
-
-If you need to run dbt manually in Databricks for testing:
-
-1. Create a Databricks notebook or Python script
-2. Use the `dbt_runner.py` script or call dbt commands directly:
-
-```python
-import subprocess
-import os
-
-# Set environment variables
-os.environ["SNOWFLAKE_ACCOUNT"] = "your-account"
-os.environ["SNOWFLAKE_USER"] = "your-user"
-# ... etc
-
-# Run dbt
-subprocess.run(["dbt", "run", "--target", "dev"])
-```
 
 ## Models
 
@@ -252,22 +232,3 @@ The semantic layer is **fully integrated** into the Databricks job pipeline:
 ```
 Bronze → Silver → Gold → Snowflake → Semantic Layer (dbt) ✨
 ```
-
-**Execution:**
-1. Data flows from Databricks Gold layer to Snowflake (via `snowflake/processing.py`)
-2. **dbt automatically runs** after Snowflake processing completes
-3. dbt models read from Snowflake source tables and create semantic views
-4. Business-friendly views are immediately available for analytics tools
-
-**Job Configuration:**
-- Use `jobs/data_processing_with_dbt.json` for the complete pipeline
-- The dbt task depends on `snowflake_processing` task
-- Runs automatically on the same schedule as the main pipeline
-
-## Next Steps
-
-1. **Add more metrics**: Create additional metric models for specific KPIs
-2. **Custom dimensions**: Add business-specific dimension tables
-3. **Incremental models**: Convert large tables to incremental materialization
-4. **Snapshots**: Track historical changes to key metrics
-5. **Exposures**: Define how models are used in BI tools (Tableau, Power BI, etc.)
